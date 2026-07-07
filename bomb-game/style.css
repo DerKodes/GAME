@@ -1,0 +1,144 @@
+body {
+    background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background 0.3s ease;
+    overflow-x: hidden;
+}
+
+/* Disco Mode Animation */
+.disco-mode {
+    animation: discoFlash 0.3s infinite !important;
+}
+
+@keyframes discoFlash {
+    0% { background-color: #ff0000; }
+    16% { background-color: #ff7f00; }
+    33% { background-color: #ffff00; }
+    50% { background-color: #00ff00; }
+    66% { background-color: #0000ff; }
+    83% { background-color: #4b0082; }
+    100% { background-color: #9400d3; }
+}
+
+/* Loser Overlay */
+#loser-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.loser-text {
+    font-size: 15vw;
+    font-weight: 900;
+    color: #fff;
+    text-transform: uppercase;
+    text-shadow: 
+        0 0 10px #ff00ff,
+        0 0 20px #ff00ff,
+        0 0 40px #ff00ff,
+        0 0 80px #ff00ff;
+    animation: loserPulse 0.5s infinite alternate, loserShake 0.2s infinite;
+    margin: 0;
+}
+
+@keyframes loserPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.2); }
+}
+
+@keyframes loserShake {
+    0% { transform: translate(2px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-2deg); }
+    20% { transform: translate(-3px, 0px) rotate(2deg); }
+    30% { transform: translate(0px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(2deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(2px, 1px) rotate(-2deg); }
+    80% { transform: translate(-1px, -1px) rotate(2deg); }
+    90% { transform: translate(2px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+/* Card Styling */
+.game-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    user-select: none;
+}
+
+.game-card:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.4);
+}
+
+.game-card.revealed {
+    background: rgba(255, 255, 255, 0.9);
+    cursor: default;
+    transform: none;
+    box-shadow: inset 0 3px 5px rgba(0,0,0,0.2);
+}
+
+.game-card.revealed.safe {
+    border-color: #28a745;
+}
+
+.game-card.revealed.bomb {
+    background: #ff4444;
+    border-color: #cc0000;
+    animation: explode 0.5s ease-out;
+}
+
+@keyframes explode {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* Utility to ensure square aspect on different screens if needed, 
+   but fixed height works well enough for 20 items */
+@media (min-width: 768px) {
+    .game-card {
+        height: 120px;
+        font-size: 4rem;
+    }
+}
+
+/* Enhanced UI Styles */
+.glass-panel {
+    border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.hover-scale {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-scale:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3) !important;
+}
+
+input[type=range] {
+    accent-color: #dc3545;
+}

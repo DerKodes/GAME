@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOSER!</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background-color: red;
+            animation: irritatingDisco 0.05s infinite; /* Extremely fast */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+        }
+
+        @keyframes irritatingDisco {
+            0% { background-color: #ff0000; }
+            16% { background-color: #00ff00; }
+            33% { background-color: #0000ff; }
+            50% { background-color: #ffff00; }
+            66% { background-color: #ff00ff; }
+            83% { background-color: #00ffff; }
+            100% { background-color: #ffffff; }
+        }
+
+        .loser-text {
+            font-size: 25vw;
+            font-weight: 900;
+            color: #ffffff;
+            margin: 0;
+            line-height: 1;
+            text-transform: uppercase;
+            text-shadow: 
+                10px 10px 0 #000,
+                -10px -10px 0 #000,
+                10px -10px 0 #000,
+                -10px 10px 0 #000;
+        }
+
+        .disappointment-text {
+            font-size: 4vw;
+            font-weight: bold;
+            color: yellow;
+            text-shadow: 5px 5px 0 #000;
+            margin: 5px 0;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        @keyframes vibrate {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            20% { transform: translate(-30px, 20px) rotate(-10deg) scale(1.1); }
+            40% { transform: translate(25px, -30px) rotate(15deg) scale(0.9); }
+            60% { transform: translate(-20px, -25px) rotate(-15deg) scale(1.2); }
+            80% { transform: translate(30px, 30px) rotate(10deg) scale(0.85); }
+            100% { transform: translate(15px, -15px) rotate(-5deg) scale(1.05); }
+        }
+
+        .try-again-btn {
+            margin-top: 30px;
+            padding: 20px 50px;
+            font-size: 40px;
+            font-weight: 900;
+            cursor: pointer;
+            border: 8px solid #000;
+            background: #fff;
+            color: #000;
+            text-transform: uppercase;
+            box-shadow: 10px 10px 0 #000;
+        }
+        
+        .try-again-btn:active {
+            transform: translate(10px, 10px);
+            box-shadow: 0px 0px 0 #000;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="loser-text">LOSER</h1>
+    <h2 class="disappointment-text">WOW, THAT WAS EMBARRASSING.</h2>
+    <h2 class="disappointment-text">MY GRANDMA CLICKS BETTER THAN YOU.</h2>
+    <h2 class="disappointment-text">ABSOLUTE FAILURE.</h2>
+    <button class="try-again-btn" onclick="window.location.href='index.html'">Try Again?</button>
+    
+    <!-- Hidden YouTube Players for max volume audio -->
+    <div id="player1" style="position: absolute; left: -9999px;"></div>
+    <div id="player2" style="position: absolute; left: -9999px;"></div>
+    
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        // YouTube API Setup
+        let player1, player2;
+        function onYouTubeIframeAPIReady() {
+            player1 = new YT.Player('player1', {
+                height: '1', width: '1',
+                videoId: '8rDTZzN0Jhk',
+                playerVars: { 'autoplay': 1, 'controls': 0 },
+                events: { 'onReady': onPlayerReady }
+            });
+            player2 = new YT.Player('player2', {
+                height: '1', width: '1',
+                videoId: 'ZKacHpM8yTc',
+                playerVars: { 'autoplay': 1, 'controls': 0 },
+                events: { 'onReady': onPlayerReady }
+            });
+        }
+
+        function onPlayerReady(event) {
+            event.target.setVolume(100);
+            event.target.playVideo();
+        }
+
+        // Web Audio API Setup
+        let audioCtx = null;
+        function playAnnoyingSound() {
+            if (audioCtx) return; // Already playing
+            try {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(100, audioCtx.currentTime);
+                // Rapidly modulate frequency for a chaotic, irritating effect
+                setInterval(() => {
+                    if(audioCtx.state === 'running') {
+                        osc.frequency.setValueAtTime(200 + Math.random() * 800, audioCtx.currentTime);
+                    }
+                }, 50);
+                osc.connect(audioCtx.destination);
+                osc.start();
+            } catch (e) {}
+        }
+        
+        // Attempt to play immediately (may be blocked by browser autoplay policy)
+        playAnnoyingSound();
+        
+        // Fallback: start/resume on any interaction with the page
+        document.body.addEventListener('click', () => {
+            playAnnoyingSound();
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            if (player1 && typeof player1.playVideo === 'function') {
+                player1.setVolume(100);
+                player1.playVideo();
+            }
+            if (player2 && typeof player2.playVideo === 'function') {
+                player2.setVolume(100);
+                player2.playVideo();
+            }
+        });
+    </script>
+</body>
+</html>
